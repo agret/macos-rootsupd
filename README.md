@@ -42,7 +42,7 @@ These lists don't change for past iOS versions. When a new major iOS version com
 
 ### Settings
 
-Both mobileconfig scripts have these at the top:
+All three scripts (mac-cert-updater.sh and both mobileconfig scripts) have these at the top:
 
 - `SKIP_DISTRUSTED=1` - skip roots Mozilla has set a "Distrust for TLS After Date" on. A root installed by a profile has no distrust date, so it would be trusted indefinitely. Set to 0 to include them.
 - `SKIP_EMAIL_ONLY=0` - set to 1 to skip roots Mozilla only trusts for email (S/MIME), unless Chrome also trusts them for websites.
