@@ -17,7 +17,7 @@ As I only update this script occasionally it might be broken due to URLs changin
 This script is licensed under public domain, do what you will with it.
 ## iOS profiles
 
-ios_cert_updater_mobileconfig.sh - Downloads the same Mozilla & Google Chrome root lists, then builds one .mobileconfig per iOS major version in `ios_cert_updater/` (e.g. `ios_cert_updater/ios_09.mobileconfig`). Each profile only contains the roots that version of iOS doesn't already trust, so you get fewer certificates to install and enable.
+ios_cert_updater_mobileconfig.sh - Downloads the same Mozilla & Google Chrome root lists, then builds one .mobileconfig per iOS major version in `ios-profiles/` (e.g. `ios-profiles/ios_09.mobileconfig`). Each profile only contains the roots that version of iOS doesn't already trust, so you get fewer certificates to install and enable.
 
 Pick the profile matching the device's major iOS version. Each one is built against the earliest trust list Apple published for that version, so it covers every point release (e.g. `ios_12.mobileconfig` covers 12.0 through 12.5.x).
 
@@ -30,9 +30,9 @@ Pick the profile matching the device's major iOS version. Each one is built agai
 
 On iOS before 10.3 there is no Certificate Trust Settings screen; the roots are trusted as soon as the profile is installed.
 
-### Apple trust lists (`ios_trusted/`)
+### Apple trust lists (`apple-trust-stores/`)
 
-`ios_trusted/ios_XX.tsv` are Apple's published trusted root lists, one per iOS major version, saved as tab-separated files (Trusted, Always Ask and Blocked sections). `ios_trusted/sources.tsv` lists the Apple support page, trust store version and row counts for each.
+`apple-trust-stores/ios_XX.tsv` are Apple's published trusted root lists, one per iOS major version, saved as tab-separated files (Trusted, Always Ask and Blocked sections). `apple-trust-stores/sources.tsv` lists the Apple support page, trust store version and row counts for each.
 
 - iOS 12 and later use the list for the .0 release.
 - For iOS 11 and earlier Apple only published one list per major version, covering its newest point release (e.g. iOS 9 = trust store 2015111600, around 9.2). To avoid assuming a 9.0 device has a root that was only added in 9.2, a root only counts as "already trusted" on iOS 8-11 if the previous version's list also has it. iOS 7 is the 7.1.2 list (the earliest Apple published) and is used as-is.

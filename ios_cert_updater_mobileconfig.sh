@@ -19,8 +19,8 @@ mkdir -p "$DATA_DIR"
 count_mozilla=0
 count_google=0
 
-TRUST_DIR="ios_trusted"        # Apple trusted-root lists, one ios_XX.tsv per iOS major version
-OUT_DIR="ios_cert_updater"     # output: one ios_XX.mobileconfig per version
+TRUST_DIR="apple-trust-stores"        # Apple trusted-root lists, one ios_XX.tsv per iOS major version
+OUT_DIR="ios-profiles"     # output: one ios_XX.mobileconfig per version
 IDENTIFIER="com.rootcerts.updater.ios"   # stable identifier prefix
 
 # Apple only publishes one list per major version for iOS 11 and earlier, and it is the
