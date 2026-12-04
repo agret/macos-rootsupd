@@ -52,7 +52,7 @@ echo "Installing Mozilla certificates..."
 for pem in "$DATA_DIR"/mozilla_*.pem; do
     der="${pem%.pem}.der"
     openssl x509 -inform PEM -outform DER -in "$pem" -out "$der"
-    sudo security add-trusted-cert -k /Library/Keychains/System.keychain -d "$der"
+    sudo security add-trusted-cert -k /Library/Keychains/System.keychain -r trustRoot -d "$der"
     rm "$pem" "$der"
 	count_mozilla=$((count_mozilla+1))
 done
@@ -105,7 +105,7 @@ echo "Installing Google Chrome certificates..."
 for pem in "$DATA_DIR"/chrome_*.pem; do
     der="${pem%.pem}.der"
     openssl x509 -inform PEM -outform DER -in "$pem" -out "$der"
-    sudo security add-trusted-cert -k /Library/Keychains/System.keychain -d "$der"
+    sudo security add-trusted-cert -k /Library/Keychains/System.keychain -r trustRoot -d "$der"
     rm "$pem" "$der"
 	count_google=$((count_google+1))
 done
