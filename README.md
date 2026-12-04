@@ -1,5 +1,6 @@
 # macos-rootsupd
 This script pulls the list of Mozilla & Google Chrome trusted certificate authorities and updates the root certificates on MacOS
+Original Mozilla certs downloader script created by Earle F. Philhower, III and released to the public domain.
 
 August 2026 - Rewrote in bash script instead of python
 
