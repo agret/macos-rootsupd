@@ -1,4 +1,6 @@
 version	covers	trust_store	trusted	always_ask	blocked	archived	source_url
+05	iOS 5 and iOS 6 (archived; one combined list)		183	0	0	yes	https://support.apple.com/en-us/103612
+06	iOS 5 and iOS 6 (archived; one combined list)		183	0	0	yes	https://support.apple.com/en-us/103612
 07	iOS 7.1.2+ (archived; no 7.0 list published)	2014060300	233	13	16	yes	https://support.apple.com/en-us/103765
 08	iOS 8 (archived; latest 8.x list)	2015051300	210	13	17	yes	https://support.apple.com/en-us/103658
 09	iOS 9 (archived; latest 9.x list)	2015111600	188	12	21	yes	https://support.apple.com/en-us/103657

@@ -36,7 +36,8 @@ On iOS before 10.3 there is no Certificate Trust Settings screen; the roots are 
 `apple-trust-stores/ios_XX.tsv` are Apple's published trusted root lists, one per iOS major version, saved as tab-separated files (Trusted, Always Ask and Blocked sections). `apple-trust-stores/sources.tsv` lists the Apple support page, trust store version and row counts for each.
 
 - iOS 12 and later use the list for the .0 release.
-- For iOS 11 and earlier Apple only published one list per major version, covering its newest point release (e.g. iOS 9 = trust store 2015111600, around 9.2). To avoid assuming a 9.0 device has a root that was only added in 9.2, a root only counts as "already trusted" on iOS 8-11 if the previous version's list also has it. iOS 7 is the 7.1.2 list (the earliest Apple published) and is used as-is.
+- For iOS 11 and earlier Apple only published one list per major version, covering its newest point release (e.g. iOS 9 = trust store 2015111600, around 9.2). To avoid assuming a 9.0 device has a root that was only added in 9.2, a root only counts as "already trusted" on iOS 6-11 if the previous version's list also has it. iOS 7 is the 7.1.2 list (Apple never published a 7.0 list).
+- iOS 5 and 6 share one combined list from Apple, in a different format (OpenSSL text dumps, no fingerprints, no Always Ask/Blocked sections). It's saved as both `ios_05.tsv` and `ios_06.tsv`, and iOS 5 has no earlier list to check against so it's used as-is.
 - Roots are matched by SHA-256 fingerprint where Apple lists one (iOS 10+), otherwise by serial number + certificate name. A root reissued with the same key but a new serial (e.g. GTS Root R1) won't match and gets included even though the device would already accept it - harmless, just an extra toggle.
 
 These lists don't change for past iOS versions. When a new major iOS version comes out, add its list as a new `ios_XX.tsv` in the same format.

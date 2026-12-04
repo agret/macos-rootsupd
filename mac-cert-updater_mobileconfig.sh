@@ -75,7 +75,11 @@ cert_display_name() {
 # Write one com.apple.security.root payload. The payload identifier uses the
 # certificate fingerprint so it stays the same between runs.
 write_cert_payload() {
-    local der="$1" id_prefix="$2" out="$3"
+    local der="$1" id_prefix="$2" out="$3" fp u
+    fp=$(der_fingerprint "$der")
+    # Payload UUID derived from identifier + fingerprint, so it is also stable
+    u=$(printf '%s' "$id_prefix.$fp" | shasum -a 256 | awk '{print toupper(substr($1,1,32))}')
+    u="${u:0:8}-${u:8:4}-${u:12:4}-${u:16:4}-${u:20:12}"
     cat >> "$out" <<EOF
         <dict>
             <key>PayloadType</key>
@@ -83,9 +87,9 @@ write_cert_payload() {
             <key>PayloadVersion</key>
             <integer>1</integer>
             <key>PayloadIdentifier</key>
-            <string>$id_prefix.$(der_fingerprint "$der")</string>
+            <string>$id_prefix.$fp</string>
             <key>PayloadUUID</key>
-            <string>$(uuidgen)</string>
+            <string>$u</string>
             <key>PayloadDisplayName</key>
             <string>$(cert_display_name "$der")</string>
             <key>PayloadContent</key>

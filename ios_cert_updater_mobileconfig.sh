@@ -24,7 +24,7 @@ UUID_PREFIX="11345578-1224-1224-1334-0000000000"   # + 2-digit iOS version = sta
 # Apple only publishes one list per major version for iOS 11 and earlier, and it is the
 # list for the newest point release (e.g. iOS 9.2), not .0. For these versions a root
 # only counts as "already trusted" if the previous major version's list has it too.
-ARCHIVED_VERSIONS="07 08 09 10 11"
+ARCHIVED_VERSIONS="05 06 07 08 09 10 11"
 
 # Download with TLS verification first; only fall back to -k (insecure) if that fails,
 # e.g. on old macOS versions missing the newer root certs needed to verify the server.
@@ -81,7 +81,11 @@ cert_display_name() {
 # Write one com.apple.security.root payload. The payload identifier uses the
 # certificate fingerprint so it stays the same between runs.
 write_cert_payload() {
-    local der="$1" id_prefix="$2" out="$3"
+    local der="$1" id_prefix="$2" out="$3" fp u
+    fp=$(der_fingerprint "$der")
+    # Payload UUID derived from identifier + fingerprint, so it is also stable
+    u=$(printf '%s' "$id_prefix.$fp" | shasum -a 256 | awk '{print toupper(substr($1,1,32))}')
+    u="${u:0:8}-${u:8:4}-${u:12:4}-${u:16:4}-${u:20:12}"
     cat >> "$out" <<EOF
         <dict>
             <key>PayloadType</key>
@@ -89,9 +93,9 @@ write_cert_payload() {
             <key>PayloadVersion</key>
             <integer>1</integer>
             <key>PayloadIdentifier</key>
-            <string>$id_prefix.$(der_fingerprint "$der")</string>
+            <string>$id_prefix.$fp</string>
             <key>PayloadUUID</key>
-            <string>$(uuidgen)</string>
+            <string>$u</string>
             <key>PayloadDisplayName</key>
             <string>$(cert_display_name "$der")</string>
             <key>PayloadContent</key>
@@ -277,7 +281,7 @@ EOF
     for der in "$DATA_DIR/unique_roots/"*.der; do
         ck="${der%.der}.keys"
         # Already trusted if this version's list has it, and - for archived lists -
-        # the previous version's list has it too (iOS 7 has no previous list).
+        # the previous version's list has it too (iOS 5 has no previous list).
         if in_list "$ck" "$keys" && { [ "$archived" = "0" ] || [ -z "$prev_keys" ] || in_list "$ck" "$prev_keys"; }; then
             skipped=$((skipped+1))
         else

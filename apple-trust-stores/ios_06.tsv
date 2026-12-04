@@ -1,0 +1,184 @@
+section	name	issuer	type	key_size	sig_alg	serial	expires	ev_policy	sha256
+trusted	BridgeCA	BridgeCA	RSA		sha1WithRSAEncryption	01	Dec 26 14:59:59 2013 GMT		
+trusted	Entrust.net Certification Authority (2048)	Entrust.net Certification Authority (2048)	RSA		sha1WithRSAEncryption	38 63 B9 66	Dec 24 18:20:51 2019 GMT		
+trusted	A-Trust Ges. für	A-Trust Ges. für	RSA		sha1WithRSAEncryption	E2 43	Nov 30 23:00:00 2014 GMT		
+trusted	A-Trust-Qual-02	A-Trust-Qual-02	RSA		sha1WithRSAEncryption	E2 48	Dec 2 23:00:00 2014 GMT		
+trusted	A-Trust-nQual-01	A-Trust-nQual-01	RSA		sha1WithRSAEncryption	E2 42	Nov 30 23:00:00 2014 GMT		
+trusted	A-Trust-nQual-03	A-Trust-nQual-03	RSA		sha1WithRSAEncryption	01 6C 1E	Aug 17 22:00:00 2015 GMT		
+trusted	AOL Time Warner Root Certification Authority 1	AOL Time Warner Root Certification Authority 1	RSA		sha1WithRSAEncryption	01	Nov 20 15:03:00 2037 GMT		
+trusted	AOL Time Warner Root Certification Authority 2	AOL Time Warner Root Certification Authority 2	RSA		sha1WithRSAEncryption	01	Sep 28 23:43:00 2037 GMT		
+trusted	ApplicationCA	ApplicationCA	RSA		sha1WithRSAEncryption	31	Dec 12 15:00:00 2017 GMT		
+trusted	AddTrust Class 1 CA Root	AddTrust Class 1 CA Root	RSA		sha1WithRSAEncryption	01	May 30 10:38:31 2020 GMT		
+trusted	AddTrust External CA Root	AddTrust External CA Root	RSA		sha1WithRSAEncryption	01	May 30 10:48:38 2020 GMT		
+trusted	AddTrust Public CA Root	AddTrust Public CA Root	RSA		sha1WithRSAEncryption	01	May 30 10:41:50 2020 GMT		
+trusted	AddTrust Qualified CA Root	AddTrust Qualified CA Root	RSA		sha1WithRSAEncryption	01	May 30 10:44:50 2020 GMT		
+trusted	AffirmTrust Premium ECC	AffirmTrust Premium ECC	EC		ecdsa-with-SHA384	74 97 25 8A C7 3F 7A 54	Dec 31 14:20:24 2040 GMT		
+trusted	AffirmTrust Premium	AffirmTrust Premium	RSA		sha384WithRSAEncryption	6D 8C 14 46 B1 A6 0A EE	Dec 31 14:10:36 2040 GMT		
+trusted	AffirmTrust Networking	AffirmTrust Networking	RSA		sha1WithRSAEncryption	7C 4F 04 39 1C D4 99 2D	Dec 31 14:08:24 2030 GMT		
+trusted	AffirmTrust Commercial	AffirmTrust Commercial	RSA		sha256WithRSAEncryption	77 77 06 27 26 A9 B1 7C	Dec 31 14:06:06 2030 GMT		
+trusted	America Online Root Certification Authority 1	America Online Root Certification Authority 1	RSA		sha1WithRSAEncryption	01	Nov 19 20:43:00 2037 GMT		
+trusted	America Online Root Certification Authority 2	America Online Root Certification Authority 2	RSA		sha1WithRSAEncryption	01	Sep 29 14:08:00 2037 GMT		
+trusted	Application CA G2	Application CA G2	RSA		sha1WithRSAEncryption	31	Mar 31 14:59:59 2016 GMT		
+trusted	Apple Root CA	Apple Root CA	RSA		sha1WithRSAEncryption	02	Feb 9 21:40:36 2035 GMT		
+trusted	Apple Root Certificate Authority	Apple Root Certificate Authority	RSA		sha1WithRSAEncryption	01	Feb 10 00:18:14 2025 GMT		
+trusted	Admin-Root-CA	Admin-Root-CA	RSA		sha1WithRSAEncryption	3B F3 81 D0	Nov 10 07:51:07 2021 GMT		
+trusted	AdminCA-CD-T01	AdminCA-CD-T01	RSA		sha1WithRSAEncryption	01	Jan 25 12:36:19 2016 GMT		
+trusted	Baltimore CyberTrust Root	Baltimore CyberTrust Root	RSA		sha1WithRSAEncryption	02 00 00 B9	May 12 23:59:00 2025 GMT		
+trusted	Buypass Class 2 CA 1	Buypass Class 2 CA 1	RSA		sha1WithRSAEncryption	01	Oct 13 10:25:09 2016 GMT		
+trusted	Buypass Class 3 CA 1	Buypass Class 3 CA 1	RSA		sha1WithRSAEncryption	02	May 9 14:13:03 2015 GMT		
+trusted	VeriSign Class 1 Public Primary Certification Authority - G3	VeriSign Class 1 Public Primary Certification Authority - G3	RSA		sha1WithRSAEncryption	8B 5B 75 56 84 54 85 0B 00 CF AF 38 48 CE B1 A4	Jul 16 23:59:59 2036 GMT		
+trusted	VeriSign Class 2 Public Primary Certification Authority - G3	VeriSign Class 2 Public Primary Certification Authority - G3	RSA		sha1WithRSAEncryption	61 70 CB 49 8C 5F 98 45 29 E7 B0 A6 D9 50 5B 7A	Jul 16 23:59:59 2036 GMT		
+trusted	VeriSign Class 3 Public Primary Certification Authority - G3	VeriSign Class 3 Public Primary Certification Authority - G3	RSA		sha1WithRSAEncryption	9B 7E 06 49 A3 3E 62 B9 D5 EE 90 48 71 29 EF 57	Jul 16 23:59:59 2036 GMT		
+trusted	VeriSign Class 4 Public Primary Certification Authority - G3	VeriSign Class 4 Public Primary Certification Authority - G3	RSA		sha1WithRSAEncryption	EC A0 A7 8B 6E 75 6A 01 CF C4 7C CC 2F 94 5E D7	Jul 16 23:59:59 2036 GMT		
+trusted	China Internet Network Information Center EV Certificates Root	China Internet Network Information Center EV Certificates Root	RSA		sha1WithRSAEncryption	48 9F 00 01	Aug 31 07:11:25 2030 GMT		
+trusted	COMODO Certification Authority	COMODO Certification Authority	RSA		sha1WithRSAEncryption	4E 81 2D 8A 82 65 E0 0B 02 EE 3E 35 02 46 E5 3D	Dec 31 23:59:59 2029 GMT		
+trusted	Certigna	Certigna	RSA		sha1WithRSAEncryption	FE DC E3 01 0F C9 48 FF	Jun 29 15:13:05 2027 GMT		
+trusted	ePKI Root Certification Authority	ePKI Root Certification Authority	RSA		sha1WithRSAEncryption	15 C8 BD 65 47 5C AF B8 97 00 5E E4 06 D2 BC 9D	Dec 20 02:31:27 2034 GMT		
+trusted	VeriSign Trust Network	VeriSign Trust Network	RSA		sha1WithRSAEncryption	4C C7 EA AA 98 3E 71 D3 93 10 F8 3D 3A 89 91 92	Aug 1 23:59:59 2028 GMT		
+trusted	VeriSign Trust Network	VeriSign Trust Network	RSA		sha1WithRSAEncryption	B9 2F 60 CC 88 9F A1 7A 46 09 B8 5B 70 6C 8A AF	Aug 1 23:59:59 2028 GMT		
+trusted	VeriSign Trust Network	VeriSign Trust Network	RSA		sha1WithRSAEncryption	7D D9 FE 07 CF A8 1E B7 10 79 67 FB A7 89 34 C6	Aug 1 23:59:59 2028 GMT		
+trusted	VeriSign Trust Network	VeriSign Trust Network	RSA		sha1WithRSAEncryption	32 88 8E 9A D2 F5 EB 13 47 F8 7F C4 20 37 25 F8	Aug 1 23:59:59 2028 GMT		
+trusted	AAA Certificate Services	AAA Certificate Services	RSA		sha1WithRSAEncryption	01	Dec 31 23:59:59 2028 GMT		
+trusted	Secure Certificate Services	Secure Certificate Services	RSA		sha1WithRSAEncryption	01	Dec 31 23:59:59 2028 GMT		
+trusted	Trusted Certificate Services	Trusted Certificate Services	RSA		sha1WithRSAEncryption	01	Dec 31 23:59:59 2028 GMT		
+trusted	DST Root CA X4	DST Root CA X4	RSA		sha1WithRSAEncryption	D0 1E 46 50 00 00 29 8C 00 00 00 02 00 00 00 02	Sep 13 06:22:50 2020 GMT		
+trusted	Deutsche Telekom Root CA 2	Deutsche Telekom Root CA 2	RSA		sha1WithRSAEncryption	26	Jul 9 23:59:00 2019 GMT		
+trusted	DigiCert Assured ID Root CA	DigiCert Assured ID Root CA	RSA		sha1WithRSAEncryption	0C E7 E0 E5 17 D8 46 FE 8F E5 60 FC 1B F0 30 39	Nov 10 00:00:00 2031 GMT		
+trusted	DigiCert Global Root CA	DigiCert Global Root CA	RSA		sha1WithRSAEncryption	08 3B E0 56 90 42 46 B1 A1 75 6A C9 59 91 C7 4A	Nov 10 00:00:00 2031 GMT		
+trusted	DigiCert High Assurance EV Root CA	DigiCert High Assurance EV Root CA	RSA		sha1WithRSAEncryption	02 AC 5C 26 6A 0B 40 9B 8F 0B 79 F2 AE 46 25 77	Nov 10 00:00:00 2031 GMT		
+trusted	DoD CLASS 3 Root CA	DoD CLASS 3 Root CA	RSA		sha1WithRSAEncryption	04	May 14 13:13:00 2020 GMT		
+trusted	DoD Root CA 2	DoD Root CA 2	RSA		sha1WithRSAEncryption	05	Dec 5 15:00:10 2029 GMT		
+trusted	EBG Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±	EBG Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±	RSA		sha1WithRSAEncryption	4C AF 73 42 1C 8E 74 02	Aug 14 00:31:09 2016 GMT		
+trusted	ECA Root CA	ECA Root CA	RSA		sha1WithRSAEncryption	0E	Jun 14 10:20:09 2040 GMT		
+trusted	Echoworx Root CA2	Echoworx Root CA2	RSA		sha1WithRSAEncryption	00	Oct 7 10:49:13 2030 GMT		
+trusted	Entrust Root Certification Authority	Entrust Root Certification Authority	RSA		sha1WithRSAEncryption	45 6B 50 54	Nov 27 20:53:42 2026 GMT		
+trusted	Entrust.net Secure Server Certification Authority	Entrust.net Secure Server Certification Authority	RSA		sha1WithRSAEncryption	37 4A D2 43	May 25 16:39:40 2019 GMT		
+trusted	Equifax Secure Certificate Authority	Equifax Secure Certificate Authority	RSA		sha1WithRSAEncryption	35 DE F4 CF	Aug 22 16:41:51 2018 GMT		
+trusted	Equifax Secure Global eBusiness CA-1	Equifax Secure Global eBusiness CA-1	RSA		md5WithRSAEncryption	01	Jun 21 04:00:00 2020 GMT		
+trusted	Equifax Secure eBusiness CA-1	Equifax Secure eBusiness CA-1	RSA		md5WithRSAEncryption	04	Jun 21 04:00:00 2020 GMT		
+trusted	Equifax Secure eBusiness CA-2	Equifax Secure eBusiness CA-2	RSA		sha1WithRSAEncryption	37 70 CF B5	Jun 23 12:14:45 2019 GMT		
+trusted	Juur-SK	Juur-SK	RSA		sha1WithRSAEncryption	3B 8E 4B FC	Aug 26 14:23:01 2016 GMT		
+trusted	Common Policy	Common Policy	RSA		sha1WithRSAEncryption	29 36 47 AA E3 8A AC 86 4A 23 56 F2 CA B7 61 AF	Oct 15 16:08:00 2027 GMT		
+trusted	Federal Common Policy CA	Federal Common Policy CA	RSA		sha256WithRSAEncryption	01 30	Dec 1 16:45:27 2030 GMT		
+trusted	Autoridad de Certificacion Firmaprofesional CIF A62634068	Autoridad de Certificacion Firmaprofesional CIF A62634068	RSA		sha1WithRSAEncryption	53 EC 3B EE FB B2 48 5F	Dec 31 08:38:15 2030 GMT		
+trusted	Go Daddy Class 2 Certification Authority	Go Daddy Class 2 Certification Authority	RSA		sha1WithRSAEncryption	00	Jun 29 17:06:20 2034 GMT		
+trusted	GTE CyberTrust Global Root	GTE CyberTrust Global Root	RSA		md5WithRSAEncryption	01 A5	Aug 13 23:59:00 2018 GMT		
+trusted	GeoTrust Global CA	GeoTrust Global CA	RSA		sha1WithRSAEncryption	02 34 56	May 21 04:00:00 2022 GMT		
+trusted	GlobalSign	GlobalSign	RSA		sha256WithRSAEncryption	04 00 00 00 00 01 21 58 53 08 A2	Mar 18 10:00:00 2029 GMT		
+trusted	GlobalSign Root CA	GlobalSign Root CA	RSA		sha1WithRSAEncryption	04 00 00 00 00 01 15 4B 5A C3 94	Jan 28 12:00:00 2028 GMT		
+trusted	GlobalSign	GlobalSign	RSA		sha1WithRSAEncryption	04 00 00 00 00 01 0F 86 26 E6 0D	Dec 15 08:00:00 2021 GMT		
+trusted	Go Daddy Root Certificate Authority - G2	Go Daddy Root Certificate Authority - G2	RSA		sha256WithRSAEncryption	00	Dec 31 23:59:59 2037 GMT		
+trusted	Hongkong Post Root CA 1	Hongkong Post Root CA 1	RSA		sha1WithRSAEncryption	03 E8	May 15 04:52:29 2023 GMT		
+trusted	DST Root CA X3	DST Root CA X3	RSA		sha1WithRSAEncryption	44 AF B0 80 D6 A3 27 BA 89 30 39 86 2E F8 40 6B	Sep 30 14:01:15 2021 GMT		
+trusted	DST ACES CA X6	DST ACES CA X6	RSA		sha1WithRSAEncryption	0D 5E 99 0A D6 9D B7 78 EC D8 07 56 3B 86 15 D9	Nov 20 21:19:58 2017 GMT		
+trusted	Izenpe.com	Izenpe.com	RSA		sha1WithRSAEncryption	06 E8 46 27 2F 1F 0A 8F D1 84 5C E3 69 F6 D5	Dec 13 08:27:25 2037 GMT		
+trusted	IZENPE S.A. - CIF A-01337260-RMerc.Vitoria-Gasteiz T1055 F62 S8,	IZENPE S.A. - CIF A-01337260-RMerc.Vitoria-Gasteiz T1055 F62 S8,	RSA		sha1WithRSAEncryption	01	Jan 30 23:00:00 2018 GMT		
+trusted	SecureSign RootCA11	SecureSign RootCA11	RSA		sha1WithRSAEncryption	01	Apr 8 04:56:47 2029 GMT		
+trusted	KMD-CA Kvalificeret Person	KMD-CA Kvalificeret Person	RSA		sha1WithRSAEncryption	3A 1B 04 05	Nov 22 23:24:59 2015 GMT		
+trusted	KMD-CA Server/mail=infoca@kmd-ca.dk	KMD-CA Server/mail=infoca@kmd-ca.dk	RSA		sha1WithRSAEncryption	3B CA C9 52	Oct 12 19:19:21 2018 GMT		
+trusted	MPHPT Certification Authority	MPHPT Certification Authority	RSA		sha1WithRSAEncryption	00	Mar 13 14:59:59 2012 GMT		
+trusted	NetLock Arany (Class Gold) FÅtanÃºsÃ­tvÃ¡ny	NetLock Arany (Class Gold) FÅtanÃºsÃ­tvÃ¡ny	RSA		sha256WithRSAEncryption	49 41 2C E4 00 10	Dec 6 15:08:21 2028 GMT		
+trusted	Network Solutions Certificate Authority	Network Solutions Certificate Authority	RSA		sha1WithRSAEncryption	57 CB 33 6F C2 5C 16 E6 47 16 17 E3 90 31 68 E0	Dec 31 23:59:59 2029 GMT		
+trusted	Class 1 Public Primary Certification Authority	Class 1 Public Primary Certification Authority	RSA		md2WithRSAEncryption	CD BA 7F 56 F0 DF E4 BC 54 FE 22 AC B3 72 AA 55	Aug 1 23:59:59 2028 GMT		
+trusted	Class 2 Public Primary Certification Authority	Class 2 Public Primary Certification Authority	RSA		md2WithRSAEncryption	2D 1B FC 4A 17 8D A3 91 EB E7 FF F5 8B 45 BE 0B	Aug 1 23:59:59 2028 GMT		
+trusted	Class 3 Public Primary Certification Authority	Class 3 Public Primary Certification Authority	RSA		md2WithRSAEncryption	70 BA E4 1D 10 D9 29 34 B6 38 CA 7B 03 CC BA BF	Aug 1 23:59:59 2028 GMT		
+trusted	Certum Trusted Network CA	Certum Trusted Network CA	RSA		sha1WithRSAEncryption	04 44 C0	Dec 31 12:07:37 2029 GMT		
+trusted	Chambers of Commerce Root	Chambers of Commerce Root	RSA		sha1WithRSAEncryption	00	Sep 30 16:13:44 2037 GMT		
+trusted	Global Chambersign Root	Global Chambersign Root	RSA		sha1WithRSAEncryption	00	Sep 30 16:14:18 2037 GMT		
+trusted	RSA Security 2048 V3	RSA Security 2048 V3	RSA		sha1WithRSAEncryption	0A 01 01 01 00 00 02 7C 00 00 00 0A 00 00 00 02	Feb 22 20:39:23 2026 GMT		
+trusted	Visa eCommerce Root	Visa eCommerce Root	RSA		sha1WithRSAEncryption	13 86 35 4D 1D 3F 06 F2 C1 F9 65 05 D5 90 1C 62	Jun 24 00:16:12 2022 GMT		
+trusted	Security Communication RootCA1	Security Communication RootCA1	RSA		sha1WithRSAEncryption	00	Sep 30 04:20:49 2023 GMT		
+trusted	Security Communication EV RootCA1	Security Communication EV RootCA1	RSA		sha1WithRSAEncryption	00	Jun 6 02:12:32 2037 GMT		
+trusted	Security Communication RootCA2	Security Communication RootCA2	RSA		sha256WithRSAEncryption	00	May 29 05:00:39 2029 GMT		
+trusted	Starfield Class 2 Certification Authority	Starfield Class 2 Certification Authority	RSA		sha1WithRSAEncryption	00	Jun 29 17:39:16 2034 GMT		
+trusted	Sonera Class1 CA	Sonera Class1 CA	RSA		sha1WithRSAEncryption	24	Apr 6 10:49:13 2021 GMT		
+trusted	Sonera Class2 CA	Sonera Class2 CA	RSA		sha1WithRSAEncryption	1D	Apr 6 07:29:40 2021 GMT		
+trusted	Starfield Root Certificate Authority - G2	Starfield Root Certificate Authority - G2	RSA		sha256WithRSAEncryption	00	Dec 31 23:59:59 2037 GMT		
+trusted	Starfield Services Root Certificate Authority - G2	Starfield Services Root Certificate Authority - G2	RSA		sha256WithRSAEncryption	00	Dec 31 23:59:59 2037 GMT		
+trusted	SwissSign Gold CA - G2	SwissSign Gold CA - G2	RSA		sha1WithRSAEncryption	BB 40 1C 43 F5 5E 4F B0	Oct 25 08:30:35 2036 GMT		
+trusted	SwissSign Platinum CA - G2	SwissSign Platinum CA - G2	RSA		sha1WithRSAEncryption	4E B2 00 67 0C 03 5D 4F	Oct 25 08:36:00 2036 GMT		
+trusted	SwissSign Silver CA - G2	SwissSign Silver CA - G2	RSA		sha1WithRSAEncryption	4F 1B D4 2F 54 BB 2F 4B	Oct 25 08:32:46 2036 GMT		
+trusted	TDC OCES CA	TDC OCES CA	RSA		sha1WithRSAEncryption	3E 48 BD C4	Feb 11 09:09:30 2037 GMT		
+trusted	TDC Internet Root CA	TDC Internet Root CA	RSA		sha1WithRSAEncryption	3A CC A5 4C	Apr 5 17:03:17 2021 GMT		
+trusted	Thawte Personal Basic CA/emailAddress=personal-basic@thawte.com	Thawte Personal Basic CA/emailAddress=personal-basic@thawte.com	RSA		sha1WithRSAEncryption	0D 8E 15 12 E1 AC BB 77 8D 38 E3 24 DF 8C 30 F2	Jan 1 23:59:59 2021 GMT		
+trusted	Thawte Personal Freemail CA/emailAddress=personal-freemail@thawte.com	Thawte Personal Freemail CA/emailAddress=personal-freemail@thawte.com	RSA		sha1WithRSAEncryption	12 3D F0 E7 DA 2A 22 47 A4 38 89 E0 8A EE C9 67	Jan 1 23:59:59 2021 GMT		
+trusted	Thawte Personal Premium CA/emailAddress=personal-premium@thawte.com	Thawte Personal Premium CA/emailAddress=personal-premium@thawte.com	RSA		sha1WithRSAEncryption	40 05 B2 53 A0 1A 46 43 50 09 81 8F 12 10 76 EC	Jan 1 23:59:59 2021 GMT		
+trusted	Thawte Premium Server CA/emailAddress=premium-server@thawte.com	Thawte Premium Server CA/emailAddress=premium-server@thawte.com	RSA		sha1WithRSAEncryption	36 12 22 96 C5 E3 38 A5 20 A1 D2 5F 4C D7 09 54	Jan 1 23:59:59 2021 GMT		
+trusted	Thawte Server CA/emailAddress=server-certs@thawte.com	Thawte Server CA/emailAddress=server-certs@thawte.com	RSA		sha1WithRSAEncryption	34 A4 FF F6 30 AF 4C A5 3C 33 17 42 A1 94 66 75	Jan 1 23:59:59 2021 GMT		
+trusted	Thawte Timestamping CA	Thawte Timestamping CA	RSA		sha1WithRSAEncryption	67 C8 E1 E8 E3 BE 1C BD FC 91 3B 8E A6 23 87 49	Jan 1 23:59:59 2021 GMT		
+trusted	Trustis FPS Root CA	Trustis FPS Root CA	RSA		sha1WithRSAEncryption	1B 1F AD B6 20 F9 24 D3 36 6B F7 C7 F1 8C A0 59	Jan 21 11:36:54 2024 GMT		
+trusted	Secure Global CA	Secure Global CA	RSA		sha1WithRSAEncryption	07 56 22 A4 E8 D4 8A 89 4D F4 13 C8 F0 F8 EA A5	Dec 31 19:52:06 2029 GMT		
+trusted	SecureTrust CA	SecureTrust CA	RSA		sha1WithRSAEncryption	0C F0 8E 5C 08 16 A5 AD 42 7F F0 EB 27 18 59 D0	Dec 31 19:40:55 2029 GMT		
+trusted	TÃ¼rkiye Bilimsel ve Teknolojik AraÅtÄ±rma	TÃ¼rkiye Bilimsel ve Teknolojik AraÅtÄ±rma	RSA		sha1WithRSAEncryption	11	Aug 21 11:37:07 2017 GMT		
+trusted	UCA Global Root	UCA Global Root	RSA		sha1WithRSAEncryption	08	Dec 31 00:00:00 2037 GMT		
+trusted	UCA Root	UCA Root	RSA		sha1WithRSAEncryption	09	Dec 31 00:00:00 2029 GMT		
+trusted	UTN-USERFirst-Client Authentication and Email	UTN-USERFirst-Client Authentication and Email	RSA		sha1WithRSAEncryption	44 BE 0C 8B 50 00 24 B4 11 D3 36 25 25 67 C9 89	Jul 9 17:36:58 2019 GMT		
+trusted	UTN-USERFirst-Hardware	UTN-USERFirst-Hardware	RSA		sha1WithRSAEncryption	44 BE 0C 8B 50 00 24 B4 11 D3 36 2A FE 65 0A FD	Jul 9 18:19:22 2019 GMT		
+trusted	UTN-USERFirst-Network Applications	UTN-USERFirst-Network Applications	RSA		sha1WithRSAEncryption	44 BE 0C 8B 50 00 24 B4 11 D3 36 30 4B C0 33 77	Jul 9 18:57:49 2019 GMT		
+trusted	UTN-USERFirst-Object	UTN-USERFirst-Object	RSA		sha1WithRSAEncryption	44 BE 0C 8B 50 00 24 B4 11 D3 36 2D E0 B3 5F 1B	Jul 9 18:40:36 2019 GMT		
+trusted	UTN - DATACorp SGC	UTN - DATACorp SGC	RSA		sha1WithRSAEncryption	44 BE 0C 8B 50 00 21 B4 11 D3 2A 68 06 A9 AD 69	Jun 24 19:06:30 2019 GMT		
+trusted	Certum CA	Certum CA	RSA		sha1WithRSAEncryption	01 00 20	Jun 11 10:46:39 2027 GMT		
+trusted	VAS Latvijas Pasts SSI(RCA)	VAS Latvijas Pasts SSI(RCA)	RSA		sha1WithRSAEncryption	63 06 86 A7 C5 37 65 A5 43 90 A8 6A 58 CC D4 32	Sep 13 09:27:57 2024 GMT		
+trusted	http://www.valicert.com//emailAddress=info@valicert.com	http://www.valicert.com//emailAddress=info@valicert.com	RSA		sha1WithRSAEncryption	01	Jun 25 22:23:48 2019 GMT		
+trusted	http://www.valicert.com//emailAddress=info@valicert.com	http://www.valicert.com//emailAddress=info@valicert.com	RSA		sha1WithRSAEncryption	01	Jun 26 00:19:54 2019 GMT		
+trusted	http://www.valicert.com//emailAddress=info@valicert.com	http://www.valicert.com//emailAddress=info@valicert.com	RSA		sha1WithRSAEncryption	01	Jun 26 00:22:33 2019 GMT		
+trusted	VeriSign Class 3 Public Primary Certification Authority - G5	VeriSign Class 3 Public Primary Certification Authority - G5	RSA		sha1WithRSAEncryption	18 DA D1 9E 26 7D E8 BB 4A 21 58 CD CC 6B 3B 4A	Jul 16 23:59:59 2036 GMT		
+trusted	Class 1 Public Primary Certification Authority	Class 1 Public Primary Certification Authority	RSA		sha1WithRSAEncryption	3F 69 1E 81 9C F0 9A 4A F3 73 FF B9 48 A2 E4 DD	Aug 2 23:59:59 2028 GMT		
+trusted	Class 2 Public Primary Certification Authority	Class 2 Public Primary Certification Authority	RSA		sha1WithRSAEncryption	0A BA 1E 00 62 32 E8 B4 36 26 5D 1F 7C CD 89 66	Aug 2 23:59:59 2028 GMT		
+trusted	Class 3 Public Primary Certification Authority	Class 3 Public Primary Certification Authority	RSA		sha1WithRSAEncryption	3C 91 31 CB 1F F6 D0 1B 0E 9A B8 D0 44 BF 12 BE	Aug 2 23:59:59 2028 GMT		
+trusted	OISTE WISeKey Global Root GA CA	OISTE WISeKey Global Root GA CA	RSA		sha1WithRSAEncryption	41 3D 72 C7 F4 6B 1F 81 43 7D F1 D2 28 54 DF 9A	Dec 11 16:09:51 2037 GMT		
+trusted	WellsSecure Public Root Certificate Authority	WellsSecure Public Root Certificate Authority	RSA		sha1WithRSAEncryption	01	Dec 14 00:07:54 2022 GMT		
+trusted	XRamp Global Certification Authority	XRamp Global Certification Authority	RSA		sha1WithRSAEncryption	50 94 6C EC 18 EA D5 9C 4D D5 97 EF 75 8F A0 AD	Jan 1 05:37:19 2035 GMT		
+trusted	A-CERT ADVANCED/emailAddress=info@a-cert.at	A-CERT ADVANCED/emailAddress=info@a-cert.at	RSA		sha1WithRSAEncryption	00	Oct 23 14:14:14 2011 GMT		
+trusted	CertiNomis	CertiNomis	RSA		sha1WithRSAEncryption	30 30 30 30 39 37 33 37 35 37 33 38 36 30 30 30	Nov 9 00:00:00 2012 GMT		
+trusted	AC RaÃ­z CerticÃ¡mara S.A.	AC RaÃ­z CerticÃ¡mara S.A.	RSA		sha1WithRSAEncryption	07 7E 52 93 7B E0 15 E3 57 F0 69 8C CB EC 0C	Apr 2 21:42:02 2030 GMT		
+trusted	Belgium Root CA	Belgium Root CA	RSA		sha1WithRSAEncryption	58 0B 05 6C 53 24 DB B2 50 57 18 5F F9 E5 A6 50	Jan 26 23:00:00 2014 GMT		
+trusted	Belgium Root CA2	Belgium Root CA2	RSA		sha1WithRSAEncryption	2A FF BE 9F A2 F0 E9 87	Dec 15 08:00:00 2021 GMT		
+trusted	Class 2 Primary CA	Class 2 Primary CA	RSA		sha1WithRSAEncryption	85 BD 4B F3 D8 DA E3 69 F6 94 D7 5F C3 A5 44 23	Jul 6 23:59:59 2019 GMT		
+trusted	Cisco Root CA 2048	Cisco Root CA 2048	RSA		sha1WithRSAEncryption	5F F8 7B 28 2B 54 DC 8D 42 A3 15 B5 68 C9 AD FF	May 14 20:25:42 2029 GMT		
+trusted	CNNIC ROOT	CNNIC ROOT	RSA		sha1WithRSAEncryption	49 33 00 01	Apr 16 07:09:14 2027 GMT		
+trusted	CA Disig	CA Disig	RSA		sha1WithRSAEncryption	01	Mar 22 01:39:34 2016 GMT		
+trusted	Entrust.net Certification Authority (2048)	Entrust.net Certification Authority (2048)	RSA		sha1WithRSAEncryption	38 63 DE F8	Jul 24 14:15:12 2029 GMT		
+trusted	NetLock Expressz (Class C) Tanusitvanykiado	NetLock Expressz (Class C) Tanusitvanykiado	RSA		md5WithRSAEncryption	68	Feb 20 14:08:11 2019 GMT		
+trusted	FNMT Clase 2 CA	FNMT Clase 2 CA	RSA		sha1WithRSAEncryption	36 F1 1B 19	Mar 18 15:26:19 2019 GMT		
+trusted	GeoTrust Primary Certification Authority	GeoTrust Primary Certification Authority	RSA		sha1WithRSAEncryption	18 AC B5 6A FD 69 B6 15 3A 63 6C AF DA FA C4 A1	Jul 16 23:59:59 2036 GMT		
+trusted	GlobalSign Root CA	GlobalSign Root CA	RSA		md5WithRSAEncryption	02 00 00 00 00 00 D6 78 B7 94 05	Jan 28 12:00:00 2014 GMT		
+trusted	IPS Internet publishing Services s.l.,	IPS Internet publishing Services s.l.,	RSA		sha1WithRSAEncryption	00	Dec 29 11:14:54 2025 GMT		
+trusted	IPS Internet publishing Services s.l.,	IPS Internet publishing Services s.l.,	RSA		sha1WithRSAEncryption	00	Dec 29 11:11:03 2025 GMT		
+trusted	IPS Internet publishing Services s.l.,	IPS Internet publishing Services s.l.,	RSA		sha1WithRSAEncryption	00	Dec 29 11:19:31 2025 GMT		
+trusted	IPS Internet publishing Services s.l.,	IPS Internet publishing Services s.l.,	RSA		sha1WithRSAEncryption	00	Dec 29 11:21:41 2025 GMT		
+trusted	IPS Internet publishing Services s.l.,	IPS Internet publishing Services s.l.,	RSA		sha1WithRSAEncryption	00	Dec 29 11:23:59 2025 GMT		
+trusted	IPS Internet publishing Services s.l.,	IPS Internet publishing Services s.l.,	RSA		sha1WithRSAEncryption	00	Dec 29 11:26:43 2025 GMT		
+trusted	KISA RootCA 1	KISA RootCA 1	RSA		sha1WithRSAEncryption	04	Aug 24 08:05:46 2025 GMT		
+trusted	KISA RootCA 3	KISA RootCA 3	RSA		sha1WithRSAEncryption	02	Nov 19 06:39:51 2014 GMT		
+trusted	NetLock Kozjegyzoi (Class A) Tanusitvanykiado	NetLock Kozjegyzoi (Class A) Tanusitvanykiado	RSA		md5WithRSAEncryption	01 03	Feb 19 23:14:47 2019 GMT		
+trusted	NetLock Minositett Kozjegyzoi (Class QA) Tanusitvanykiado/emailAddress=info@netlock.hu	NetLock Minositett Kozjegyzoi (Class QA) Tanusitvanykiado/emailAddress=info@netlock.hu	RSA		sha1WithRSAEncryption	7B	Dec 15 01:47:11 2022 GMT		
+trusted	Thawte Personal Basic CA/emailAddress=personal-basic@thawte.com	Thawte Personal Basic CA/emailAddress=personal-basic@thawte.com	RSA		md5WithRSAEncryption	00	Dec 31 23:59:59 2020 GMT		
+trusted	Thawte Personal Freemail CA/emailAddress=personal-freemail@thawte.com	Thawte Personal Freemail CA/emailAddress=personal-freemail@thawte.com	RSA		md5WithRSAEncryption	00	Dec 31 23:59:59 2020 GMT		
+trusted	Thawte Personal Premium CA/emailAddress=personal-premium@thawte.com	Thawte Personal Premium CA/emailAddress=personal-premium@thawte.com	RSA		md5WithRSAEncryption	00	Dec 31 23:59:59 2020 GMT		
+trusted	VRK Gov. Root CA	VRK Gov. Root CA	RSA		sha1WithRSAEncryption	01 86 A0	Dec 18 13:51:08 2023 GMT		
+trusted	QuoVadis Root Certification Authority	QuoVadis Root Certification Authority	RSA		sha1WithRSAEncryption	3A B6 50 8B	Mar 17 18:33:33 2021 GMT		
+trusted	QuoVadis Root CA 2	QuoVadis Root CA 2	RSA		sha1WithRSAEncryption	05 09	Nov 24 18:23:33 2031 GMT		
+trusted	QuoVadis Root CA 3	QuoVadis Root CA 3	RSA		sha1WithRSAEncryption	05 C6	Nov 24 19:06:44 2031 GMT		
+trusted	Certification Services Division,	Certification Services Division,	RSA		md5WithRSAEncryption	01	Dec 31 23:59:59 2020 GMT		
+trusted	Certification Services Division,	Certification Services Division,	RSA		md5WithRSAEncryption	01	Dec 31 23:59:59 2020 GMT		
+trusted	Staat der Nederlanden Root CA - G2	Staat der Nederlanden Root CA - G2	RSA		sha256WithRSAEncryption	98 96 8C	Mar 25 11:03:10 2020 GMT		
+trusted	Staat der Nederlanden Root CA	Staat der Nederlanden Root CA	RSA		sha1WithRSAEncryption	98 96 8A	Dec 16 09:15:38 2015 GMT		
+trusted	StartCom Certification Authority	StartCom Certification Authority	RSA		sha1WithRSAEncryption	01	Sep 17 19:46:36 2036 GMT		
+trusted	StartCom Certification Authority	StartCom Certification Authority	RSA		sha256WithRSAEncryption	2D	Sep 17 19:46:36 2036 GMT		
+trusted	Swisscom Root CA 1	Swisscom Root CA 1	RSA		sha1WithRSAEncryption	5C 0B 85 5C 0B E7 59 41 DF 57 CC 3F 7F 9D A8 36	Aug 18 22:06:20 2025 GMT		
+trusted	SwissSign CA (RSA IK May 6 1999 18:00:58)/emailAddress=ca@SwissSign.com	SwissSign CA (RSA IK May 6 1999 18:00:58)/emailAddress=ca@SwissSign.com	RSA		sha1WithRSAEncryption	06 10 C2 79 AB 77 3D F2	Nov 26 23:27:41 2031 GMT		
+trusted	TC TrustCenter Universal CA I	TC TrustCenter Universal CA I	RSA		sha1WithRSAEncryption	1D A2 00 01 00 02 EC B7 60 80 78 8D B6 06	Dec 31 22:59:59 2025 GMT		
+trusted	TC TrustCenter Universal CA II	TC TrustCenter Universal CA II	RSA		sha1WithRSAEncryption	19 33 00 01 00 02 28 1A 9A 04 BC F2 55 45	Dec 31 22:59:59 2030 GMT		
+trusted	TC TrustCenter Class 2 CA II	TC TrustCenter Class 2 CA II	RSA		sha1WithRSAEncryption	2E 6A 00 01 00 02 1F D7 52 21 2C 11 5C 3B	Dec 31 22:59:59 2025 GMT		
+trusted	TC TrustCenter Class 3 CA II	TC TrustCenter Class 3 CA II	RSA		sha1WithRSAEncryption	4A 47 00 01 00 02 E5 A0 5D D6 3F 00 51 BF	Dec 31 22:59:59 2025 GMT		
+trusted	TC TrustCenter Class 4 CA II	TC TrustCenter Class 4 CA II	RSA		sha1WithRSAEncryption	05 C0 00 01 00 02 41 D0 06 0A 4D CE 75 10	Dec 31 22:59:59 2025 GMT		
+trusted	Certification Services Division,	Certification Services Division,	RSA		sha1WithRSAEncryption	34 4E D5 57 20 D5 ED EC 49 F4 2F CE 37 DB 2B 6D	Jul 16 23:59:59 2036 GMT		
+trusted	thawte Primary Root CA - G2	thawte Primary Root CA - G2	EC		ecdsa-with-SHA384	35 FC 26 5C D9 84 4F C9 3D 26 3D 57 9B AE D7 56	Jan 18 23:59:59 2038 GMT		
+trusted	TC TrustCenter Universal CA III	TC TrustCenter Universal CA III	RSA		sha1WithRSAEncryption	63 25 00 01 00 02 14 8D 33 15 02 E4 6C F4	Dec 31 23:59:59 2029 GMT		
+trusted	TÃRKTRUST Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±,	TÃRKTRUST Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±,	RSA		sha1WithRSAEncryption	01	Mar 22 10:27:17 2015 GMT		
+trusted	TÃRKTRUST Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±,	TÃRKTRUST Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±,	RSA		sha1WithRSAEncryption	01	Sep 16 10:07:57 2015 GMT		
+trusted	TÃRKTRUST Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±,	TÃRKTRUST Elektronik Sertifika Hizmet SaÄlayÄ±cÄ±sÄ±,	RSA		sha1WithRSAEncryption	01	Dec 22 18:37:19 2017 GMT		
+trusted	TWCA Root Certification Authority	TWCA Root Certification Authority	RSA		sha1WithRSAEncryption	01	Dec 31 15:59:59 2030 GMT		
+trusted	NetLock Uzleti (Class B) Tanusitvanykiado	NetLock Uzleti (Class B) Tanusitvanykiado	RSA		md5WithRSAEncryption	69	Feb 20 14:10:22 2019 GMT		
+trusted	Wells Fargo Root Certificate Authority	Wells Fargo Root Certificate Authority	RSA		sha1WithRSAEncryption	39 E4 97 9E	Jan 14 16:41:28 2021 GMT		
