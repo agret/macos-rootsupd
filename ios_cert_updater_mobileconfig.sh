@@ -16,12 +16,10 @@ cd "$(dirname "$0")"
 DATA_DIR="data"
 mkdir -p "$DATA_DIR"
 
-count_mozilla=0
-count_google=0
-
-TRUST_DIR="apple-trust-stores"        # Apple trusted-root lists, one ios_XX.tsv per iOS major version
-OUT_DIR="ios-profiles"     # output: one ios_XX.mobileconfig per version
+TRUST_DIR="apple-trust-stores"   # Apple trusted-root lists, one ios_XX.tsv per iOS major version
+OUT_DIR="ios-profiles"            # output: one ios_XX.mobileconfig per version
 IDENTIFIER="com.rootcerts.updater.ios"   # stable identifier prefix
+UUID_PREFIX="11345578-1224-1224-1334-0000000000"   # + 2-digit iOS version = stable UUID per profile
 
 # Apple only publishes one list per major version for iOS 11 and earlier, and it is the
 # list for the newest point release (e.g. iOS 9.2), not .0. For these versions a root
@@ -40,9 +38,69 @@ download() {
     curl -k -sSfL "$url" -o "$out"
 }
 
-echo "Generating iOS mobileconfigs..."
+# Split a file containing PEM blocks into <prefix>_NNN.pem files in the current folder
+extract_pems() {
+    local prefix="$1" src="$2"
+    awk -v prefix="$prefix" '
+      /-----BEGIN CERTIFICATE-----/ {
+        in_cert = 1
+        file = sprintf("%s_%03d.pem", prefix, count++)
+        print "-----BEGIN CERTIFICATE-----" > file
+        next
+      }
+      in_cert {
+        if ($0 ~ /-----END CERTIFICATE-----/) {
+          print "-----END CERTIFICATE-----" >> file
+          close(file)
+          in_cert = 0
+          next
+        }
+        print >> file
+      }
+    ' "$src"
+}
 
+# SHA-256 fingerprint of a DER file, uppercase hex
+der_fingerprint() {
+    shasum -a 256 "$1" | awk '{print toupper($1)}'
+}
 
+# Get a human-readable name for a DER certificate: CN, else OU, else O, else filename
+cert_display_name() {
+    local der="$1" subj name attr
+    subj=$(openssl x509 -inform DER -in "$der" -noout -subject -nameopt RFC2253,-esc_msb 2>/dev/null | sed -E 's/^subject= *//')
+    for attr in CN OU O; do
+        name=$(printf '%s\n' "$subj" | grep -oE "(^|,)$attr=([^,\\\\]|\\\\.)*" | head -n1 | sed -E "s/^,?$attr=//")
+        [ -n "$name" ] && break
+    done
+    [ -z "$name" ] && name=$(basename "$der")
+    # Unescape RFC2253 escapes (\, \+ \" etc.), then XML-escape
+    printf '%s' "$name" | sed -E 's/\\(.)/\1/g; s/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
+}
+
+# Write one com.apple.security.root payload. The payload identifier uses the
+# certificate fingerprint so it stays the same between runs.
+write_cert_payload() {
+    local der="$1" id_prefix="$2" out="$3"
+    cat >> "$out" <<EOF
+        <dict>
+            <key>PayloadType</key>
+            <string>com.apple.security.root</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadIdentifier</key>
+            <string>$id_prefix.$(der_fingerprint "$der")</string>
+            <key>PayloadUUID</key>
+            <string>$(uuidgen)</string>
+            <key>PayloadDisplayName</key>
+            <string>$(cert_display_name "$der")</string>
+            <key>PayloadContent</key>
+            <data>
+$(base64 < "$der")
+            </data>
+        </dict>
+EOF
+}
 
 ############################################
 # 1. Mozilla Root Store (PEM-only)
@@ -63,35 +121,9 @@ echo "Mozilla roots with a TLS distrust date: $(wc -l < "$DISTRUSTED" | tr -d ' 
 echo "Mozilla roots trusted for email only: $(wc -l < "$EMAIL_ONLY" | tr -d ' ')"
 
 echo "Extracting PEM certificates from Mozilla CSV..."
-
 cd "$DATA_DIR"
-
 rm -f mozilla_*.pem
-
-awk '
-  # Start of PEM block
-  /-----BEGIN CERTIFICATE-----/ {
-    in_cert = 1
-    file = sprintf("mozilla_%03d.pem", count++)
-    print "-----BEGIN CERTIFICATE-----" > file
-    next
-  }
-
-  # Inside PEM block
-  in_cert {
-    # If this line is the END marker, write it and close
-    if ($0 ~ /-----END CERTIFICATE-----/) {
-      print "-----END CERTIFICATE-----" >> file
-      close(file)
-      in_cert = 0
-      next
-    }
-
-    # Otherwise write the line normally
-    print >> file
-  }
-' mozilla.csv
-
+extract_pems mozilla mozilla.csv
 cd ..
 
 ############################################
@@ -103,53 +135,11 @@ CHR_URL="https://raw.githubusercontent.com/chromium/chromium/refs/heads/main/net
 echo "Downloading Google Chrome root store..."
 download "$CHR_URL" "$DATA_DIR/chrome-certs.txt"
 
-
 echo "Extracting PEM certificates from Google Chrome certs..."
-
 cd "$DATA_DIR"
-
 rm -f chrome_*.pem
-
-awk '
-  # Start of PEM block
-  /-----BEGIN CERTIFICATE-----/ {
-    in_cert = 1
-    file = sprintf("chrome_%03d.pem", count++)
-    print "-----BEGIN CERTIFICATE-----" > file
-    next
-  }
-
-  # Inside PEM block
-  in_cert {
-    # If this line is the END marker, write it and close
-    if ($0 ~ /-----END CERTIFICATE-----/) {
-      print "-----END CERTIFICATE-----" >> file
-      close(file)
-      in_cert = 0
-      next
-    }
-
-    # Otherwise write the line normally
-    print >> file
-  }
-' chrome-certs.txt
-
+extract_pems chrome chrome-certs.txt
 cd ..
-
-
-echo "Deduplicating certificates..."
-
-mkdir -p "$DATA_DIR/unique_roots"
-rm -f "$DATA_DIR/unique_roots/"*
-
-FINGERPRINTS="$DATA_DIR/fingerprints.txt"
-rm -f "$FINGERPRINTS"
-touch "$FINGERPRINTS"
-
-dedupe_count=0
-total_count=0
-distrust_count=0
-email_only_count=0
 
 # Fingerprints of the Chrome roots (all trusted by Chrome for websites)
 CHROME_FPS="$DATA_DIR/chrome_fingerprints.txt"
@@ -158,24 +148,39 @@ for pem in "$DATA_DIR"/chrome_*.pem; do
     openssl x509 -inform PEM -outform DER -in "$pem" | shasum -a 256 | awk '{print toupper($1)}' >> "$CHROME_FPS"
 done
 
+############################################
+# 3. Deduplicate and filter
+############################################
+
+echo "Deduplicating certificates..."
+
+mkdir -p "$DATA_DIR/unique_roots"
+rm -f "$DATA_DIR/unique_roots/"*
+
+FINGERPRINTS="$DATA_DIR/fingerprints.txt"
+: > "$FINGERPRINTS"
+
+total_count=0
+dedupe_count=0
+distrust_count=0
+email_only_count=0
+
 for pem in "$DATA_DIR"/mozilla_*.pem "$DATA_DIR"/chrome_*.pem; do
     der="${pem%.pem}.der"
     openssl x509 -inform PEM -outform DER -in "$pem" -out "$der"
-
-    fp=$(shasum -a 256 "$der" | awk '{print $1}')
+    fp=$(der_fingerprint "$der")
     total_count=$((total_count+1))
 
-    if [ "$SKIP_DISTRUSTED" = "1" ] && grep -qix "$fp" "$DISTRUSTED"; then
-        # Distrusted by Mozilla for websites
+    if [ "$SKIP_DISTRUSTED" = "1" ] && grep -qx "$fp" "$DISTRUSTED"; then
+        # Mozilla has a TLS distrust date on it
         distrust_count=$((distrust_count+1))
-    elif [ "$SKIP_EMAIL_ONLY" = "1" ] && grep -qix "$fp" "$EMAIL_ONLY" && ! grep -qix "$fp" "$CHROME_FPS"; then
+    elif [ "$SKIP_EMAIL_ONLY" = "1" ] && grep -qx "$fp" "$EMAIL_ONLY" && ! grep -qx "$fp" "$CHROME_FPS"; then
         # Mozilla trusts it for email only and Chrome doesn't include it
         email_only_count=$((email_only_count+1))
-    elif grep -q "$fp" "$FINGERPRINTS"; then
-        # Duplicate
+    elif grep -qx "$fp" "$FINGERPRINTS"; then
+        # Already seen in the other list
         dedupe_count=$((dedupe_count+1))
     else
-        # First time seeing this certificate
         echo "$fp" >> "$FINGERPRINTS"
         cp "$der" "$DATA_DIR/unique_roots/$(basename "$der")"
     fi
@@ -187,22 +192,11 @@ echo "Total certificates processed: $total_count"
 echo "Duplicates removed: $dedupe_count"
 echo "Distrusted skipped: $distrust_count (SKIP_DISTRUSTED=$SKIP_DISTRUSTED)"
 echo "Email-only skipped: $email_only_count (SKIP_EMAIL_ONLY=$SKIP_EMAIL_ONLY)"
-echo "Unique certificates: $(wc -l < "$FINGERPRINTS")"
+echo "Unique certificates: $(wc -l < "$FINGERPRINTS" | tr -d ' ')"
 
-
-# Get a human-readable name for a DER certificate: CN, else OU, else O, else filename
-cert_display_name() {
-    local der="$1" subj name attr
-    subj=$(openssl x509 -inform DER -in "$der" -noout -subject -nameopt RFC2253,-esc_msb 2>/dev/null | sed -E 's/^subject= *//')
-    for attr in CN OU O; do
-        name=$(printf '%s\n' "$subj" | grep -oE "(^|,)$attr=([^,\\\\]|\\\\.)*" | head -n1 | sed -E "s/^,?$attr=//")
-        [ -n "$name" ] && break
-    done
-    [ -z "$name" ] && name=$(basename "$der")
-    # Unescape RFC2253 escapes (\, \+ \" etc.), then XML-escape
-    printf '%s' "$name" | sed -E 's/\\(.)/\1/g; s/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
-}
-
+############################################
+# 4. Match against Apple's lists and write one profile per iOS version
+############################################
 
 # Match keys for an Apple list: SHA-256 fingerprints, plus serial+name pairs
 # (older lists have no fingerprints). Names are lowercased, alphanumerics only.
@@ -219,12 +213,11 @@ apple_keys() {
 
 # Same keys for one of our roots (fingerprint, serial+subject CN, serial+issuer CN)
 cert_keys() {
-    local der="$1" fp sn subj iss
-    fp=$(shasum -a 256 "$der" | awk '{print toupper($1)}')
+    local der="$1" sn subj iss name cn
     sn=$(openssl x509 -inform DER -in "$der" -noout -serial | sed 's/.*=//' | LC_ALL=C tr 'a-f' 'A-F' | sed 's/^0*//')
     subj=$(openssl x509 -inform DER -in "$der" -noout -subject -nameopt RFC2253,-esc_msb | sed -E 's/^subject= *//')
     iss=$(openssl x509 -inform DER -in "$der" -noout -issuer -nameopt RFC2253,-esc_msb | sed -E 's/^issuer= *//')
-    echo "FP:$fp"
+    echo "FP:$(der_fingerprint "$der")"
     for name in "$subj" "$iss"; do
         cn=$(printf '%s\n' "$name" | grep -oE "(^|,)CN=([^,\\\\]|\\\\.)*" | head -n1 | sed -E 's/^,?CN=//; s/\\(.)/\1/g' \
              | LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C tr -cd 'a-z0-9')
@@ -232,6 +225,13 @@ cert_keys() {
     done
     return 0
 }
+
+# True if any of a root's keys appear in an Apple key list
+in_list() {
+    grep -qxFf "$1" "$2"
+}
+
+echo "Generating iOS mobileconfigs..."
 
 # Precompute keys for every unique root once
 for der in "$DATA_DIR/unique_roots/"*.der; do
@@ -243,6 +243,7 @@ prev_keys=""
 
 for list in "$TRUST_DIR"/ios_*.tsv; do
     ver=$(basename "$list" .tsv); ver=${ver#ios_}
+    ver_num=$((10#$ver))
     keys="$DATA_DIR/apple_$ver.keys"
     apple_keys "$list" > "$keys"
 
@@ -250,7 +251,6 @@ for list in "$TRUST_DIR"/ios_*.tsv; do
     case " $ARCHIVED_VERSIONS " in *" $ver "*) archived=1 ;; esac
 
     profile="$OUT_DIR/ios_$ver.mobileconfig"
-    ver_num=$((10#$ver))
     cat > "$profile" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -263,7 +263,7 @@ for list in "$TRUST_DIR"/ios_*.tsv; do
     <key>PayloadIdentifier</key>
     <string>$IDENTIFIER$ver</string>
     <key>PayloadUUID</key>
-    <string>$(uuidgen)</string>
+    <string>$UUID_PREFIX$ver</string>
     <key>PayloadDisplayName</key>
     <string>Root Certificate Update for iOS $ver_num</string>
     <key>PayloadDescription</key>
@@ -276,45 +276,14 @@ EOF
     skipped=0
     for der in "$DATA_DIR/unique_roots/"*.der; do
         ck="${der%.der}.keys"
-        trusted=0
-        if grep -qxFf "$ck" "$keys"; then
-            trusted=1
-            # Option B: archived lists must also be confirmed by the previous version
-            if [ "$archived" = "1" ]; then
-                if [ -z "$prev_keys" ] || ! grep -qxFf "$ck" "$prev_keys"; then
-                    trusted=0
-                fi
-            fi
-        fi
-        # iOS 7 has no earlier list to confirm against, so its list is used as-is
-        if [ "$archived" = "1" ] && [ -z "$prev_keys" ] && grep -qxFf "$ck" "$keys"; then
-            trusted=1
-        fi
-
-        if [ "$trusted" = "1" ]; then
+        # Already trusted if this version's list has it, and - for archived lists -
+        # the previous version's list has it too (iOS 7 has no previous list).
+        if in_list "$ck" "$keys" && { [ "$archived" = "0" ] || [ -z "$prev_keys" ] || in_list "$ck" "$prev_keys"; }; then
             skipped=$((skipped+1))
-            continue
+        else
+            write_cert_payload "$der" "$IDENTIFIER$ver" "$profile"
+            included=$((included+1))
         fi
-        included=$((included+1))
-
-        cat >> "$profile" <<EOF
-        <dict>
-            <key>PayloadType</key>
-            <string>com.apple.security.root</string>
-            <key>PayloadVersion</key>
-            <integer>1</integer>
-            <key>PayloadIdentifier</key>
-            <string>$IDENTIFIER$ver.$(basename "$der")</string>
-            <key>PayloadUUID</key>
-            <string>$(uuidgen)</string>
-            <key>PayloadDisplayName</key>
-            <string>$(cert_display_name "$der")</string>
-            <key>PayloadContent</key>
-            <data>
-$(base64 < "$der")
-            </data>
-        </dict>
-EOF
     done
 
     cat >> "$profile" <<EOF
