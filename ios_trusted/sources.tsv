@@ -1,0 +1,14 @@
+version	covers	trust_store	trusted	always_ask	blocked	archived	source_url
+07	iOS 7.1.2+ (archived; no 7.0 list published)	2014060300	233	13	16	yes	https://support.apple.com/en-us/103765
+08	iOS 8 (archived; latest 8.x list)	2015051300	210	13	17	yes	https://support.apple.com/en-us/103658
+09	iOS 9 (archived; latest 9.x list)	2015111600	188	12	21	yes	https://support.apple.com/en-us/103657
+10	iOS 10 (archived; latest 10.x list)	2016102100	168	1	38	yes	https://support.apple.com/en-us/103631
+11	iOS 11 (archived; latest 11.x list)	2018040200	168	1	38	yes	https://support.apple.com/en-us/103805
+12	iOS 12.0	2018071800	174	1	38	no	https://support.apple.com/en-us/103247
+13	iOS 13.0	2018121000	178	1	38	no	https://support.apple.com/en-us/103243
+14	iOS 14.0	2020050500	167	1	38	no	https://support.apple.com/en-us/103248
+15	iOS 15.0	2021070500	166	1	38	no	https://support.apple.com/en-us/103252
+16	iOS 16.0	2022070700	165	0	10	no	https://support.apple.com/en-us/103100
+17	iOS 17.0		159	0	0	no	https://support.apple.com/en-us/105116
+18	iOS 18.0		153	0	0	no	https://support.apple.com/en-us/121672
+26	iOS 26.0	2025082000	156	0	0	no	https://support.apple.com/en-us/126047
